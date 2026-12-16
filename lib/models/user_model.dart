@@ -13,6 +13,9 @@ class UserModel {
   final int maxConcurrent; // 同时接单上限（自动派单硬条件，服务端限 1-10）
   final String? tempEmail;
   final String? qq;
+  // 技术员编号：fdx_technicians.id 的裸整数（服务端 techId 字段）。
+  // 与 uid 是两套号，uid 是 fy_users.id，不能拿来当编号。
+  final String techId;
 
   UserModel({
     this.uid = '',
@@ -29,6 +32,7 @@ class UserModel {
     this.maxConcurrent = 1,
     this.tempEmail,
     this.qq,
+    this.techId = '',
   });
 
   bool get isTechnician => role == 'technician';
@@ -55,6 +59,7 @@ class UserModel {
           : int.tryParse(json['max_concurrent']?.toString() ?? '') ?? 1,
       tempEmail: json['temp_email']?.toString(),
       qq: json['qq']?.toString(),
+      techId: json['techId']?.toString() ?? '',
     );
   }
 
@@ -75,6 +80,7 @@ class UserModel {
       'max_concurrent': maxConcurrent,
       'temp_email': tempEmail,
       'qq': qq,
+      'techId': techId,
     };
   }
 
@@ -104,6 +110,7 @@ class UserModel {
     int? maxConcurrent,
     String? tempEmail,
     String? qq,
+    String? techId,
   }) {
     return UserModel(
       uid: uid ?? this.uid,
@@ -120,6 +127,7 @@ class UserModel {
       maxConcurrent: maxConcurrent ?? this.maxConcurrent,
       tempEmail: tempEmail ?? this.tempEmail,
       qq: qq ?? this.qq,
+      techId: techId ?? this.techId,
     );
   }
 }

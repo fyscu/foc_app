@@ -553,7 +553,9 @@ class TechIdCardFront extends StatelessWidget {
     return ShaderMask(
       shaderCallback: (bounds) => _goldFoil.createShader(bounds),
       child: Text(
-        'No.${user.uid}',
+        // 编号统一取 techId（fdx_technicians.id），No. + 4 位补零；
+        // 不再用 uid（fy_users.id），那是另一套号。缺字段时显示占位符，不回退旧号。
+        user.techId.isEmpty ? '—' : 'No.${user.techId.padLeft(4, '0')}',
         style: TextStyle(
           fontSize: w * 0.042,
           fontWeight: FontWeight.w700,
